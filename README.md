@@ -9,9 +9,37 @@ In this project, we will implement two [`Spring Boot`](https://docs.spring.io/sp
 
 On [ivangfr.github.io](https://ivangfr.github.io), I have compiled my Proof-of-Concepts (PoCs) and articles. You can easily search for the technology you are interested in by using the filter. Who knows, perhaps I have already implemented a PoC or written an article about what you are looking for.
 
-## Project Diagram
+## Project Overview
 
-![project-diagram](documentation/project-diagram.jpeg)
+```mermaid
+flowchart LR
+    subgraph users ["Users"]
+        HTTP["REST Clients"]
+    end
+
+    subgraph jpa ["streamer-data-jpa:9080\n(Spring Data JPA)"]
+        JpaCtrl["CustomerController\n/api/customers"]
+    end
+
+    subgraph r2dbc ["streamer-data-r2dbc:9081\n(Spring Data R2DBC)"]
+        R2dbcCtrl["CustomerController\n/api/customers"]
+    end
+
+    subgraph mysql ["MySQL"]
+        db[("customerdb\n(1M customers)")]
+    end
+
+    subgraph kafka ["Kafka"]
+        KafkaTopic[("customer-topics")]
+    end
+
+    HTTP -->|"PATCH /api/customers/stream-naive, stream, load"| JpaCtrl
+    HTTP -->|"PATCH /api/customers/stream, load"| R2dbcCtrl
+    JpaCtrl -->|"reads records"| db
+    R2dbcCtrl -->|"reads records"| db
+    JpaCtrl -->|"streams records"| KafkaTopic
+    R2dbcCtrl -->|"streams records"| KafkaTopic
+```
 
 ## Applications
 
@@ -216,7 +244,7 @@ A sample simulation running the applications with Maven and using the `JConsole`
 ## Shutdown
 
 - To stop `streamer-data-jpa` and `streamer-data-r2dbc`, go to the terminals where they are running and press `Ctrl+C`.
-- To stop and remove Docker Compose containers, network, and volumes, go to a terminal and, inside the `spring-data-jpa-r2dbc-mysql-stream-million-records` root folder, run the command below:
+- To stop and remove Compose containers, network, and volumes, go to a terminal and, inside the `spring-data-jpa-r2dbc-mysql-stream-million-records` root folder, run the command below:
   ```bash
   docker compose down -v
   ```
