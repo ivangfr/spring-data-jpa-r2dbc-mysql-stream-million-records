@@ -3,6 +3,7 @@ services:
   mysql:
     image: 'mysql:9.5.0'
     container_name: 'mysql'
+    restart: 'unless-stopped'
     ports:
       - '3306:3306'
     environment:
@@ -10,22 +11,33 @@ services:
       - 'MYSQL_DATABASE=customerdb'
     healthcheck:
       test: 'mysqladmin ping -u root -p$${MYSQL_ROOT_PASSWORD}'
+      interval: 3s
+      timeout: 3s
+      start_period: 30s
+      retries: 10
 
   zookeeper:
     image: 'confluentinc/cp-zookeeper:7.9.5'
     container_name: 'zookeeper'
+    restart: 'unless-stopped'
     ports:
       - '2181:2181'
     environment:
       - 'ZOOKEEPER_CLIENT_PORT=2181'
     healthcheck:
       test: 'echo stat | nc localhost $$ZOOKEEPER_CLIENT_PORT'
+      interval: 3s
+      timeout: 3s
+      start_period: 30s
+      retries: 10
 
   kafka:
     image: 'confluentinc/cp-kafka:7.9.5'
     container_name: 'kafka'
+    restart: 'unless-stopped'
     depends_on:
-      - 'zookeeper'
+      zookeeper:
+        condition: service_healthy
     ports:
       - '9092:9092'
       - '29092:29092'
@@ -36,22 +48,32 @@ services:
       - 'KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1'
     healthcheck:
       test: [ "CMD", "nc", "-z", "localhost", "9092" ]
+      interval: 3s
+      timeout: 3s
+      start_period: 30s
+      retries: 10
 
   kafdrop:
     image: 'obsidiandynamics/kafdrop:4.2.0'
     container_name: 'kafdrop'
+    restart: 'unless-stopped'
     depends_on:
-      - 'kafka'
+      kafka:
+        condition: service_healthy
     ports:
       - '9001:9000'
     environment:
       - 'KAFKA_BROKERCONNECT=kafka:9092'
     healthcheck:
       test: 'curl -f http://localhost:9000 || exit 1'
+      interval: 3s
+      timeout: 3s
+      retries: 5
 
   cadvisor:
     image: 'gcr.io/cadvisor/cadvisor:v0.49.2'
     container_name: 'cadvisor'
+    restart: 'unless-stopped'
     ports:
       - '8080:8080'
     volumes:
@@ -60,3 +82,8 @@ services:
       - '/sys:/sys:ro'
       - '/var/lib/docker/:/var/lib/docker:ro'
       - '/var/run/docker.sock:/var/run/docker.sock'
+    healthcheck:
+      test: 'curl -f http://localhost:8080/healthz || exit 1'
+      interval: 3s
+      timeout: 3s
+      retries: 5

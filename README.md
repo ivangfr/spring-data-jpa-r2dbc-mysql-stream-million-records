@@ -1,6 +1,9 @@
 # spring-data-jpa-r2dbc-mysql-stream-million-records
 
-In this project, we will implement two [`Spring Boot`](https://docs.spring.io/spring-boot/index.html) Java Web application called `streamer-data-jpa` and `streamer-data-r2dbc`. They both will fetch 1 million of customer records from [`MySQL`](https://www.mysql.com/) and stream them to [`Kafka`](https://kafka.apache.org/). The main goal is to compare the application's performance and resource utilization. 
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-ivan.franchin-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/ivan.franchin)
+
+In this project, we will implement two [`Spring Boot`](https://docs.spring.io/spring-boot/index.html) Java Web applications called `streamer-data-jpa` and `streamer-data-r2dbc`. They will both fetch 1 million customer records from [`MySQL`](https://www.mysql.com/) and stream them to [`Kafka`](https://kafka.apache.org/). The main goal is to compare the applications' performance and resource utilization. 
 
 ## Proof-of-Concepts & Articles
 
@@ -61,7 +64,7 @@ On [ivangfr.github.io](https://ivangfr.github.io), I have compiled my Proof-of-C
 
 ## Run applications with Maven
 
-Inside the `spring-data-jpa-r2dbc-mysql-stream-million-records`, run the following Maven commands in different terminals:
+Inside the `spring-data-jpa-r2dbc-mysql-stream-million-records` root folder, run the following Maven commands in different terminals:
 
 - **streamer-data-jpa**
   ```bash
@@ -125,13 +128,13 @@ Inside the `spring-data-jpa-r2dbc-mysql-stream-million-records`, run the followi
 
 ## Simulation with 1 million customer records
 
-Previously, during [Start Environment](#start-environment) step, we initialized MySQL with 1 million customer records.
+Previously, during the [Start Environment](#start-environment) step, we initialized MySQL with 1 million customer records.
 
 ### Resource Consumption Monitoring Tool
 
 - **Running applications with Maven**
 
-  We will use [`JConsole`](https://openjdk.org/tools/svc/jconsole/) tool. To run it, open a new terminal and run:
+  We will use the [`JConsole`](https://openjdk.org/tools/svc/jconsole/) tool. To run it, open a new terminal and run:
   ```bash
   jconsole
   ```
@@ -148,7 +151,7 @@ Previously, during [Start Environment](#start-environment) step, we initialized 
 
 In another terminal, call the following `curl` commands to trigger the streaming of customer records from `MySQL` to `Kafka`. At the end of the `curl` command, the total time it took (in seconds) to process will be displayed.
 
-We can monitor the amount of messages and the messages themselves being streamed using [Kafdrop – Kafka Web UI](https://github.com/obsidiandynamics/kafdrop) at http://localhost:9001
+We can monitor the number of messages and the messages themselves being streamed using [Kafdrop – Kafka Web UI](https://github.com/obsidiandynamics/kafdrop) at http://localhost:9001
 
 - **streamer-data-jpa**
 
@@ -169,7 +172,7 @@ We can monitor the amount of messages and the messages themselves being streamed
 
 ### Sample 
 
-A simulation sample running the applications with Maven and using the `JConsole` tool:
+A sample simulation running the applications with Maven and using the `JConsole` tool:
 
 - **streamer-data-jpa**
 
@@ -224,3 +227,13 @@ To remove all Docker images created by this project, go to a terminal and, insid
 ```bash
 ./remove-docker-images.sh
 ```
+
+## Support
+
+If you find this useful, consider buying me a coffee:
+
+<a href="https://buymeacoffee.com/ivan.franchin"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="50"></a>
+
+## License
+
+This project is licensed under the [MIT License](./LICENSE).
