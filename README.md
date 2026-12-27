@@ -206,21 +206,21 @@ Below is a sample simulation running the applications with Maven and using the `
 
   _Naive implementation_
   ```text
-  Response Time: 44.655927s
+  Response Time: 48.816559s
   ```
-  ![jconsole-jpa-stream-naive](documentation/jconsole-jpa-stream-naive.jpg)
+  ![jconsole-jpa-stream-naive](documentation/jconsole-jpa-stream-naive.png)
 
   _Better implementation_
   ```text
-  Response Time: 46.709996s
+  Response Time: 64.304938s
   ```
-  ![jconsole-jpa-stream](documentation/jconsole-jpa-stream.jpg)
+  ![jconsole-jpa-stream](documentation/jconsole-jpa-stream.png)
 
 - **streamer-data-r2dbc**
   ```text
-  Response Time: 52.828097s
+  Response Time: 84.730880s
   ```
-  ![jconsole-r2dbc-stream](documentation/jconsole-r2dbc-stream.jpg)
+  ![jconsole-r2dbc-stream](documentation/jconsole-r2dbc-stream.png)
 
 ## Useful commands & links
 
@@ -267,6 +267,10 @@ To remove all Docker images created by this project, go to a terminal and, insid
 ```bash
 ./remove-docker-images.sh
 ```
+
+## How to optimize PNG screenshots in documentation folder
+
+\[**Medium**\]: [**How I Reduce GIF and Screenshot Sizes for My Technical Articles on macOS**](https://medium.com/itnext/how-i-reduce-gif-and-screenshot-sizes-for-my-technical-articles-on-macos-7fea331afc68)
 
 ## Support
 
