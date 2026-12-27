@@ -249,6 +249,25 @@ Below is a sample simulation running the applications with Maven and using the `
   docker compose down -v
   ```
 
+## Running Tests
+
+- In a terminal and inside the `spring-data-jpa-r2dbc-mysql-stream-million-records` root folder, run the commands below:
+
+  - Both modules
+    ```bash
+    ./mvnw clean test
+    ```
+
+  - streamer-data-jpa
+    ```bash
+    ./mvnw clean test --projects streamer-data-jpa
+    ```
+
+  - streamer-data-r2dbc
+    ```bash
+    ./mvnw clean test --projects streamer-data-r2dbc
+    ```
+
 ## Code Formatting
 
 - To check that the source code follows the formatting rules, run:
