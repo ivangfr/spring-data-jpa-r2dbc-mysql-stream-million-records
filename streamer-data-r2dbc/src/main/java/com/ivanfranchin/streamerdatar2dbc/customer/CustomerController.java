@@ -12,17 +12,17 @@ import reactor.core.publisher.Mono;
 @RequestMapping("/api/customers")
 public class CustomerController {
 
-    private final CustomerRepository customerRepository;
-    private final CustomerEmitter customerStream;
-    private final RandomCustomerGenerator randomCustomerGenerator;
+  private final CustomerRepository customerRepository;
+  private final CustomerEmitter customerStream;
+  private final RandomCustomerGenerator randomCustomerGenerator;
 
-    @PatchMapping("/load")
-    public Mono<Void> loadCustomers(@RequestParam Integer amount) {
-        return customerRepository.saveAll(randomCustomerGenerator.generate(amount)).then();
-    }
+  @PatchMapping("/load")
+  public Mono<Void> loadCustomers(@RequestParam Integer amount) {
+    return customerRepository.saveAll(randomCustomerGenerator.generate(amount)).then();
+  }
 
-    @PatchMapping("/stream")
-    public Mono<Void> streamCustomers() {
-        return customerRepository.findAll().doOnNext(customerStream::send).then();
-    }
+  @PatchMapping("/stream")
+  public Mono<Void> streamCustomers() {
+    return customerRepository.findAll().doOnNext(customerStream::send).then();
+  }
 }

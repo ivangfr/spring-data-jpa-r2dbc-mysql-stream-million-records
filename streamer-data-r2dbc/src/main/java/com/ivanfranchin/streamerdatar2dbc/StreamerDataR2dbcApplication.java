@@ -6,7 +6,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class StreamerDataR2dbcApplication {
 
-    public static void main(String[] args) {
-        SpringApplication.run(StreamerDataR2dbcApplication.class, args);
-    }
+  public static void main(String[] args) {
+    SpringApplication.run(StreamerDataR2dbcApplication.class, args);
+  }
 }

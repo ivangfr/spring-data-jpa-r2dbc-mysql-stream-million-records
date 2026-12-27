@@ -1,7 +1,7 @@
 services:
 
   mysql:
-    image: 'mysql:9.5.0'
+    image: 'mysql:9.7.4'
     container_name: 'mysql'
     restart: 'unless-stopped'
     ports:
@@ -54,7 +54,7 @@ services:
       retries: 10
 
   kafdrop:
-    image: 'obsidiandynamics/kafdrop:4.2.0'
+    image: 'obsidiandynamics/kafdrop:4.3.1'
     container_name: 'kafdrop'
     restart: 'unless-stopped'
     depends_on:
@@ -70,20 +70,20 @@ services:
       timeout: 3s
       retries: 5
 
-  cadvisor:
-    image: 'gcr.io/cadvisor/cadvisor:v0.49.2'
-    container_name: 'cadvisor'
-    restart: 'unless-stopped'
-    ports:
-      - '8080:8080'
-    volumes:
-      - '/:/rootfs:ro'
-      - '/var/run:/var/run:rw'
-      - '/sys:/sys:ro'
-      - '/var/lib/docker/:/var/lib/docker:ro'
-      - '/var/run/docker.sock:/var/run/docker.sock'
-    healthcheck:
-      test: 'curl -f http://localhost:8080/healthz || exit 1'
-      interval: 3s
-      timeout: 3s
-      retries: 5
+#  cadvisor:
+#    image: 'gcr.io/cadvisor/cadvisor:v0.49.2'
+#    container_name: 'cadvisor'
+#    restart: 'unless-stopped'
+#    ports:
+#      - '8080:8080'
+#    volumes:
+#      - '/:/rootfs:ro'
+#      - '/var/run:/var/run:rw'
+#      - '/sys:/sys:ro'
+#      - '/var/lib/docker/:/var/lib/docker:ro'
+#      - '/var/run/docker.sock:/var/run/docker.sock'
+#    healthcheck:
+#      test: 'curl -f http://localhost:8080/healthz || exit 1'
+#      interval: 3s
+#      timeout: 3s
+#      retries: 5

@@ -12,13 +12,12 @@ import org.springframework.stereotype.Component;
 @Component
 public class CustomerEmitter {
 
-    private final StreamBridge streamBridge;
+  private final StreamBridge streamBridge;
 
-    public void send(Customer customer) {
-        Message<Customer> message = MessageBuilder.withPayload(customer)
-                .setHeader("partitionKey", customer.getId())
-                .build();
-        streamBridge.send("customers-out-0", message);
-        log.info("Headers: {}; Payload: {}", message.getHeaders(), message.getPayload());
-    }
+  public void send(Customer customer) {
+    Message<Customer> message =
+        MessageBuilder.withPayload(customer).setHeader("partitionKey", customer.getId()).build();
+    streamBridge.send("customers-out-0", message);
+    log.info("Headers: {}; Payload: {}", message.getHeaders(), message.getPayload());
+  }
 }

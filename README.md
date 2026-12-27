@@ -84,7 +84,7 @@ flowchart LR
     ./create-kafka-topics.sh
     ```
 
-  - To initialize the `MySQL` database and to create two `Kafka` topics:
+  - To initialize the `MySQL` database:
     ```bash
     ./init-mysql-db.sh 1M
     ```
@@ -177,7 +177,7 @@ Previously, during the [Start Environment](#start-environment) step, we initiali
 
 ### Streaming customer records
 
-In another terminal, call the following `curl` commands to trigger the streaming of customer records from `MySQL` to `Kafka`. At the end of the `curl` command, the total time it took (in seconds) to process will be displayed.
+In another terminal, call the following `curl` commands to trigger the streaming of customer records from `MySQL` to `Kafka`. At the end of the response, the total time taken (in seconds) will be displayed.
 
 We can monitor the number of messages and the messages themselves being streamed using [Kafdrop – Kafka Web UI](https://github.com/obsidiandynamics/kafdrop) at http://localhost:9001
 
@@ -200,7 +200,7 @@ We can monitor the number of messages and the messages themselves being streamed
 
 ### Sample 
 
-A sample simulation running the applications with Maven and using the `JConsole` tool:
+Below is a sample simulation running the applications with Maven and using the `JConsole` tool:
 
 - **streamer-data-jpa**
 
@@ -247,6 +247,18 @@ A sample simulation running the applications with Maven and using the `JConsole`
 - To stop and remove Compose containers, network, and volumes, go to a terminal and, inside the `spring-data-jpa-r2dbc-mysql-stream-million-records` root folder, run the command below:
   ```bash
   docker compose down -v
+  ```
+
+## Code Formatting
+
+- To check that the source code follows the formatting rules, run:
+  ```bash
+  ./mvnw spotless:check
+  ```
+
+- To fix formatting violations, run:
+  ```bash
+  ./mvnw spotless:apply
   ```
 
 ## Cleanup
